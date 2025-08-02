@@ -218,7 +218,7 @@ export function ProductGrid() {
         <p className="text-gray-600">
           {isLoading
             ? "Loading..."
-            : `Showing ${startIndex + 1}-${Math.min(
+            : `Showing ${startIndex + 1} - ${Math.min(
                 endIndex,
                 totalProducts
               )} of ${totalProducts} products`}

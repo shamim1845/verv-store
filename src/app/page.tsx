@@ -1,4 +1,9 @@
+import { Metadata } from "next";
 import { ProductGrid } from "@/components/product/ProductGrid";
+
+export const metadata: Metadata = {
+  title: "Products | Verv Store",
+};
 
 export default function Home() {
   return (

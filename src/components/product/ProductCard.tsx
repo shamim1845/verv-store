@@ -2,21 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Star } from "lucide-react";
+import { Heart, ShoppingCart, Star } from "lucide-react";
 
 import toast from "react-hot-toast";
 import { Product } from "@/types";
-import { formatPrice, formatRating, truncateText } from "@/lib/utils";
-import { useCartStore } from "@/lib/store";
+import { cn, formatPrice, formatRating, truncateText } from "@/lib/utils";
+import { useCartStore, useFavouriteStore } from "@/lib/store";
 
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 interface ProductCardProps {
   product: Product;
@@ -24,6 +24,20 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCartStore();
+  const { addFavouriteItem, favouriteItems } = useFavouriteStore();
+
+  // Find product is already added in favourite list or not
+  const isFavourite = favouriteItems?.find((item) => item?.id === product?.id);
+
+  // Handler function
+  const handleAddToFavourite = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    if (product && !isFavourite) {
+      addFavouriteItem(product);
+      toast.success(`${product.title} added to favourites!`);
+    }
+  };
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -69,10 +83,29 @@ export function ProductCard({ product }: ProductCardProps) {
           </Badge>
         </CardContent>
 
-        <CardFooter className="p-4 pt-0">
-          <Button onClick={handleAddToCart} className="w-full" size={"default"}>
+        <CardFooter className="p-4 pt-0 gap-5">
+          {/* Cart Button */}
+          <Button onClick={handleAddToCart} className="flex-1" size={"default"}>
             <ShoppingCart className="h-4 w-4 mr-2" />
             Add to Cart
+          </Button>
+
+          {/* AddToFavourite button */}
+          <Button
+            variant={"ghost"}
+            onClick={handleAddToFavourite}
+            className={cn(
+              "px-3.5 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors",
+              {
+                "border-red-500 cursor-not-allowed": isFavourite,
+              }
+            )}
+          >
+            <Heart
+              className={cn("h-5 w-5 text-gray-600", {
+                "fill-red-600 text-white": isFavourite,
+              })}
+            />
           </Button>
         </CardFooter>
       </Card>

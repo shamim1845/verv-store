@@ -49,8 +49,8 @@ A modern, responsive e-commerce dashboard built with Next.js 15, TypeScript, and
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
-   cd verv-assignment
+   git clone https://github.com/shamim1845/verv-store
+   cd verv-store
    ```
 
 2. **Install dependencies**
@@ -62,7 +62,7 @@ A modern, responsive e-commerce dashboard built with Next.js 15, TypeScript, and
 3. **Run the development server**
 
    ```bash
-   pnpm dev
+   pnpm run dev
    ```
 
 4. **Open your browser**
@@ -77,7 +77,8 @@ src/
 │   ├── page.tsx           # Home page (product listing)
 │   ├── products/[id]/     # Product detail pages
 │   ├── cart/              # Shopping cart page
-│   └── add-product/       # Add product form
+│   ├── favourite/         # Favourite products page
+│   └── add-product/       # Add product Page
 ├── components/            # Reusable components
 │   ├── layout/           # Layout components (Header)
 │   └── product/          # Product-related components
@@ -178,8 +179,6 @@ The application is fully responsive with breakpoints:
 
 ### Potential Enhancements
 
-- **Pagination**: Implement pagination for large product lists
-- **Wishlist**: Add wishlist functionality
 - **User Authentication**: User accounts and profiles
 - **Product Reviews**: User-generated reviews and ratings
 - **Advanced Filtering**: Price range, brand, etc.
@@ -198,10 +197,6 @@ The application is fully responsive with breakpoints:
 - **Performance Monitoring**: Real User Monitoring (RUM)
 - **Error Tracking**: Sentry integration
 - **CI/CD**: Automated testing and deployment
-
-## 📄 License
-
-This project is for assessment purposes only. All rights reserved by Verv.
 
 ## 👨‍💻 Developer
 

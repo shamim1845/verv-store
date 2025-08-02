@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingCart, Menu, Store, Sparkles } from "lucide-react";
-import { useCartStore } from "@/lib/store";
+import { ShoppingCart, Menu, Sparkles, Heart } from "lucide-react";
+import { useCartStore, useFavouriteStore } from "@/lib/store";
 import {
   Sheet,
   SheetContent,
@@ -10,8 +10,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import Logo from "../shared/Logo";
 
 export function Header() {
+  const { getTotalFavouriteItems } = useFavouriteStore();
   const { getTotalItems } = useCartStore();
 
   // Navigation items
@@ -26,22 +28,7 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-900 rounded-lg blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative bg-gradient-to-r from-blue-600 to-purple-900 p-2 rounded-lg">
-                <Store className="h-6 w-6 text-white" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-900 bg-clip-text text-transparent">
-                Verv Store
-              </span>
-              <span className="text-xs text-gray-500 -mt-1">
-                Premium Shopping
-              </span>
-            </div>
-          </Link>
+          <Logo />
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
@@ -59,6 +46,19 @@ export function Header() {
 
           {/* Right side actions */}
           <div className="flex items-center space-x-4">
+            {/* Favourite Icon */}
+            <Link
+              href="/favourite"
+              className="relative group p-2 rounded-full hover:bg-gray-100 transition-colors"
+            >
+              <Heart className="h-6 w-6 text-gray-700 group-hover:text-blue-600 transition-colors" />
+              {getTotalFavouriteItems() > 0 && (
+                <div className="absolute -top-1 -right-1 bg-gradient-to-r from-blue-500 to-purple-900 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium shadow-lg animate-pulse">
+                  {getTotalFavouriteItems()}
+                </div>
+              )}
+            </Link>
+
             {/* Cart Icon */}
             <Link
               href="/cart"
@@ -84,12 +84,7 @@ export function Header() {
                 <SheetContent side="right" className="w-72">
                   <SheetHeader className="text-left">
                     <SheetTitle className="flex items-center space-x-3">
-                      <div className="bg-gradient-to-r from-blue-600 to-purple-900 p-2 rounded-lg">
-                        <Store className="h-5 w-5 text-white" />
-                      </div>
-                      <span className="bg-gradient-to-r from-blue-600 to-purple-900 bg-clip-text text-transparent">
-                        Verv Store
-                      </span>
+                      <Logo />
                     </SheetTitle>
                   </SheetHeader>
 

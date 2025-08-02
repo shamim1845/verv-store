@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CartStore, Product } from '@/types';
+import { CartStore, FavouriteStore, Product } from '@/types';
 
 export const useCartStore = create<CartStore>()(
     persist(
@@ -60,6 +60,55 @@ export const useCartStore = create<CartStore>()(
         }),
         {
             name: 'cart-storage',
+
+        }
+    )
+);
+
+
+
+
+export const useFavouriteStore = create<FavouriteStore>()(
+    persist(
+        (set, get) => ({
+            favouriteItems: [],
+
+            addFavouriteItem: (product: Product) => {
+                set((state) => {
+                    const existingItem = state.favouriteItems.find(item => item.id === product.id);
+
+                    if (existingItem) {
+                        return {
+                            favouriteItems: state.favouriteItems
+                        };
+                    }
+
+                    return {
+                        favouriteItems: [...state.favouriteItems, { ...product }],
+                    };
+                });
+            },
+
+            removeFavouriteItem: (productId: number) => {
+                set((state) => ({
+                    favouriteItems: state.favouriteItems.filter(item => item.id !== productId),
+                }));
+            },
+
+
+
+            clearFavourite: () => {
+                set({ favouriteItems: [] });
+            },
+
+            getTotalFavouriteItems: () => {
+                return get().favouriteItems.length;
+            },
+
+
+        }),
+        {
+            name: 'favourite-storage',
 
         }
     )

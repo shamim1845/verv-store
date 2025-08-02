@@ -1,6 +1,11 @@
 import Link from "next/link";
+import { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import AddProductForm from "@/components/form/AddProductForm";
+
+export const metadata: Metadata = {
+  title: "Add Product | Verv Store",
+};
 
 export default function AddProductPage() {
   return (

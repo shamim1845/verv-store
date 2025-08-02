@@ -25,6 +25,15 @@ export interface CartStore {
     getTotalPrice: () => number;
 }
 
+
+export interface FavouriteStore {
+    favouriteItems: Product[];
+    addFavouriteItem: (product: Product) => void;
+    removeFavouriteItem: (productId: number) => void;
+    clearFavourite: () => void;
+    getTotalFavouriteItems: () => number;
+}
+
 export interface AddProductFormData {
     title: string;
     price: number;
